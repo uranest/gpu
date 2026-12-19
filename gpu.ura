@@ -1,0 +1,77 @@
+use "@/core"
+use "@/vulkan"
+use "@/opencl"
+use "@/cuda"
+
+struct Gpu:
+    title String
+    instance i8[]
+    device i8[]
+    queue i8[]
+    platform i8[]
+    cl_device i8[]
+    cu_device i32
+
+    pub fn open() Promise<Gpu>:
+        gpu Gpu
+
+        match Vulkan::open():
+            case ok(vk):
+                gpu.title = vk.name()
+                gpu.instance = vk.take_instance()
+                gpu.device = vk.take_device()
+                gpu.queue = vk.take_queue()
+                return Promise::ok(gpu)
+            case fail(why):
+                io::err($"{why}\n")
+
+        match OpenCL::open():
+            case ok(cl):
+                gpu.title = cl.name()
+                gpu.platform = cl.take_platform()
+                gpu.cl_device = cl.take_device()
+                return Promise::ok(gpu)
+            case fail(why):
+                io::err($"{why}\n")
+
+        match Cuda::open():
+            case ok(cu):
+                gpu.title = cu.name()
+                gpu.cu_device = cu.take_device()
+                return Promise::ok(gpu)
+            case fail(why):
+                io::err($"{why}\n")
+
+        return Promise::fail("Gpu::open: no compute device")
+
+    fn name() String:
+        return self.title
+
+operator = (left &Gpu, right &Gpu):
+    left.title = right.title
+    left.instance = right.instance
+    left.device = right.device
+    left.queue = right.queue
+    left.platform = right.platform
+    left.cl_device = right.cl_device
+    left.cu_device = right.cu_device
+    right.instance = []
+    right.device = []
+    right.queue = []
+    right.platform = []
+    right.cl_device = []
+    right.cu_device = 0
+
+operator clean (self &Gpu):
+    live_device bool = self.device != []
+    if live_device:
+        Vk::vkDestroyDevice(self.device, [])
+        self.device = []
+        self.queue = []
+
+    live_instance bool = self.instance != []
+    if live_instance:
+        Vk::vkDestroyInstance(self.instance, [])
+        self.instance = []
+
+    clean(self.title)
