@@ -1,0 +1,31 @@
+pub fn open() Promise<Gpu>:
+    gpu Gpu
+
+    match Vulkan::open():
+        case ok(vk):
+            gpu.title = vk.name()
+            gpu.vk = vk
+            return Promise::ok(gpu)
+        case fail(why):
+        case pending():
+            return Promise::pending()
+
+    match OpenCL::open():
+        case ok(cl):
+            gpu.title = cl.name()
+            gpu.cl = cl
+            return Promise::ok(gpu)
+        case fail(why):
+        case pending():
+            return Promise::pending()
+
+    match Cuda::open():
+        case ok(cu):
+            gpu.title = cu.name()
+            gpu.cu = cu
+            return Promise::ok(gpu)
+        case fail(why):
+        case pending():
+            return Promise::pending()
+
+    return Promise::fail("Gpu::open: no compute device")

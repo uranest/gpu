@@ -1,0 +1,14 @@
+struct Gpu:
+    title String
+    vk Vulkan
+    cl OpenCL
+    cu Cuda
+
+    use "./open"
+    use "./life"
+
+operator = (left &Gpu, right &Gpu):
+    left.title = right.title
+    left.vk = right.vk
+    left.cl = right.cl
+    left.cu = right.cu
