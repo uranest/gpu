@@ -34,3 +34,8 @@ device/life.ura
 ```
 
 Depends on `vulkan`, `opencl`, and `cuda`.
+
+## Examples
+
+This is a reusable library. It stays in [uranest](https://github.com/uranest).
+Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
