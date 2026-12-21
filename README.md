@@ -49,6 +49,11 @@ device/life.ura
 
 Depends on `vulkan`, `opencl`, and `cuda`.
 
+```
+make          # install missing GPU C libraries if they are missing
+make check
+```
+
 ## Used by
 
 This library stays in [uranest](https://github.com/uranest). These apps use it:
