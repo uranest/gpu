@@ -12,9 +12,9 @@ help:
 	@echo "make clean   drop native copies in the GPU wrappers"
 
 native:
-	@$(MAKE) -C "$(DEPS)/vulkan@0.0.1" native
-	@$(MAKE) -C "$(DEPS)/opencl@0.0.1" native
-	@$(MAKE) -C "$(DEPS)/cuda@0.0.1" native
+	-@$(MAKE) -C "$(DEPS)/vulkan@0.0.1" native
+	-@$(MAKE) -C "$(DEPS)/opencl@0.0.1" native
+	-@$(MAKE) -C "$(DEPS)/cuda@0.0.1" native
 
 check:
 	@$(MAKE) -C "$(DEPS)/vulkan@0.0.1" check
