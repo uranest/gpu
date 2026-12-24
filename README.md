@@ -16,7 +16,7 @@
 
 Pick a compute GPU from Ura.
 
-Tries Vulkan first, then OpenCL, then CUDA.
+Tries Vulkan first, then OpenCL, then CUDA. `Gpu::open()` is the facade exception: it takes no backend and picks the first one that answers.
 
 ## Use
 
@@ -25,14 +25,12 @@ use "@/core"
 use "@/gpu"
 
 fn main() i32:
-    match Gpu::open():
-        case ok(gpu):
-            io::out($"{gpu.name()}\n")
-        case fail(why):
-            io::err($"{why}\n")
-            return 1
-        case pending():
-            return 1
+    gpu Gpu = match Gpu::open():
+              case fail(why):
+                  io::fatal(why)
+                  return 1
+              case ok(got): got
+    io::out($"{gpu.name()}\n")
     return 0
 ```
 
